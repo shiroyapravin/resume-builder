@@ -9,6 +9,10 @@ export function generateResumeHtml(resumeData: ResumeData, templateName: string,
   let styles = `
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;700&display=swap');
     
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 0;
@@ -26,10 +30,11 @@ export function generateResumeHtml(resumeData: ResumeData, templateName: string,
     
     .page {
       width: 210mm;
-      height: 297mm;
+      min-height: 297mm;
       background: white;
       position: relative;
       overflow: hidden;
+      box-sizing: border-box;
     }
     
     .watermark-overlay {
@@ -355,7 +360,7 @@ export function generateResumeHtml(resumeData: ResumeData, templateName: string,
         </div>
 
         <div style="display: flex; gap: 20px;">
-          <div style="width: 65%;">
+          <div style="width: calc(65% - 10px);">
             ${summary ? `
               <div class="tech-section">
                 <h2 class="tech-section-title"># 01. README.md</h2>
@@ -380,7 +385,7 @@ export function generateResumeHtml(resumeData: ResumeData, templateName: string,
             ` : ""}
           </div>
           
-          <div style="width: 35%;">
+          <div style="width: calc(35% - 10px);">
             ${skills.length > 0 ? `
               <div class="tech-section" style="background: #18181b; color: white;">
                 <h2 class="tech-section-title" style="background:transparent; color: #818cf8;"># TECH_STACK</h2>
@@ -441,7 +446,7 @@ export function generateResumeHtml(resumeData: ResumeData, templateName: string,
         </header>
 
         <div class="elegant-grid">
-          <div style="width: 65%;">
+          <div style="width: calc(65% - 20px);">
             ${summary ? `
               <div class="elegant-section">
                 <h2 class="elegant-section-title">Professional Persona</h2>
@@ -466,7 +471,7 @@ export function generateResumeHtml(resumeData: ResumeData, templateName: string,
             ` : ""}
           </div>
           
-          <div style="width: 35%;">
+          <div style="width: calc(35% - 20px);">
             ${skills.length > 0 ? `
               <div class="elegant-section">
                 <h2 class="elegant-section-title">Expertise</h2>

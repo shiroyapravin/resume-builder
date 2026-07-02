@@ -9,9 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@puppeteer/browsers": "^3.0.6",
     "html2pdf.js": "^0.14.0",
     "lucide-react": "^0.577.0",
-    "next": "16.1.6",
+    "next": "^16.2.10",
     "pdf-parse": "^1.1.1",
     "pdfjs-dist": "^4.10.38",
     "puppeteer": "^24.39.1",

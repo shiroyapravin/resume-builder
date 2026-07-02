@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, ShieldCheck, CreditCard, Loader2, ArrowLeft, Mail, Lock } from "lucide-react";
 import Link from "next/link";
+import { downloadResumePdf } from "@/lib/clientPdf";
 
 function PaymentContent() {
   const router = useRouter();
@@ -116,33 +117,7 @@ function PaymentContent() {
 
   const generateCleanPDF = async () => {
     try {
-      const res = await fetch("/api/generate-pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          resumeData,
-          templateName: template,
-          watermark: false,
-        }),
-      });
-
-      if (!res.ok) throw new Error("Failed to generate PDF");
-
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      
-      const filename = resumeData.personalInfo?.fullName
-        ? `${resumeData.personalInfo.fullName.replace(/\s+/g, "_")}_Resume_Clean.pdf`
-        : "Resume_Clean.pdf";
-        
-      link.setAttribute("download", filename);
-      document.body.appendChild(link);
-      link.click();
-      
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      await downloadResumePdf(resumeData, template || "Classic Professional", false, "_Clean");
     } catch (err) {
       console.error(err);
       alert("Failed to download resume. Please contact support.");

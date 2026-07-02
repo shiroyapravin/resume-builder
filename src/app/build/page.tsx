@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import ResumeForm from "@/components/build/ResumeForm";
 import ResumePreview from "@/components/build/ResumePreview";
+import { downloadResumePdf } from "@/lib/clientPdf";
 import type { ResumeData } from "@/types/resume";
 
 const initialResumeData: ResumeData = {
@@ -120,37 +121,7 @@ function BuilderContent() {
   const generateRealPDF = async (isWatermarked: boolean) => {
     try {
       setIsGenerating(true);
-      const res = await fetch("/api/generate-pdf", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          resumeData,
-          templateName: template,
-          watermark: isWatermarked
-        }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Failed to generate PDF from server");
-      }
-
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      
-      const filename = resumeData.personalInfo?.fullName
-        ? `${resumeData.personalInfo.fullName.replace(/\s+/g, "_")}_Resume.pdf`
-        : "Resume.pdf";
-        
-      link.setAttribute("download", filename);
-      document.body.appendChild(link);
-      link.click();
-      
-      link.parentNode?.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      await downloadResumePdf(resumeData, template, isWatermarked);
     } catch (error) {
       console.error(error);
       alert("There was an error generating your PDF. Please try again.");
